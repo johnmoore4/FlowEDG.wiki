@@ -25,8 +25,16 @@ The list of current valid options are detailed below for each of the parameter l
 
 ### NonlinearSolverParameters
 * Type (default = Quasi-Newton, Newton) -- Which non-linear solver to use. Quasi-Newton does not update the Jacobian every time step, while Newton does.
-* MaxIt (default = 100) -- Maximum number of iterations. 
+* MaxIt (default = 1000) -- Maximum number of iterations. 
 * RelTol (default = 1.0e-8) -- The tolerance for Newton's method, normalized by the initial residual norm.
 * MinStep (default = 1.0e-3) -- The minimum allowable search length. If Newton does not converge using this length, the solver will terminate.
 
- 
+ ### LinearSolverParameters
+* Method (default = GMRES) -- The linear solver algorithm to use. The only currently supported algorithm is GMRES.
+* RelTol (default = 1.0e-4) -- The relative tolerance to which the linear system is solved.
+* Orthog (default = ICGS, DGKS) -- The type of orthogonalization strategy for GMRES to use. 
+* MaxIt (default = 1000) -- The maximum number of total iterations allowed (including restarts).
+* Restart (default = 500) -- The GMRES orthogonalization will restart every `Restart` iterations.
+* MaxRestarts (default = 20) -- The maximum allowed number of restarts.
+
+### Unsteady Parameters
