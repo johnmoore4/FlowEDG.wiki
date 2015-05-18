@@ -37,4 +37,14 @@ The list of current valid options are detailed below for each of the parameter l
 * Restart (default = 500) -- The GMRES orthogonalization will restart every `Restart` iterations.
 * MaxRestarts (default = 20) -- The maximum allowed number of restarts.
 
-### Unsteady Parameters
+### UnsteadyParameters
+* SolveUnsteady (default = false) -- Tells the solver to solve the unsteady equations, as opposed to steady-state.
+* dt (default = 0.01) -- The timestep to be used for temporal integration
+* Nt (default = 1000) -- The number of timesteps to be taken.
+* Integration (default = DIRK33) -- The time integration algorithm to implement.
+* Restart (default = false) -- Specifies whether or not to restart the solution from a restart file.
+* RestartTimestep (default = 0) -- The timestep for which to restart the solution.
+
+### PostProcessingParameters
+* PostProcessOnly (default = false) -- Specifies that the solver is to be run in post-processing mode. In this mode, the solver does not solve the governing equation, it just evaluates the post-processing values of interest and saves them to the disk.
+* StartTimestep (default = 0) -- Only used when `PostProcessOnly = true`. Specifies the timestep for which to start the post-processing.
