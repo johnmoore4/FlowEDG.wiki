@@ -1,4 +1,5 @@
 Runtime parameters are passed to FlowEDG through a configuration file named EDG.config which must be located in the current working directory. EDG.config reads groups of parameters, called parameter lists. Currently there are six available parameter lists:
+
 1. Project
 2. EquationParameters
 3. NonlinearSolverParameters
