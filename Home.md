@@ -1,0 +1,1 @@
+FlowEDG is an unstructured CFD solver based on the Embedded Discontinuous Galerkin (EDG) and Hybridized Discontinuous Galerkin (HDG) methods. FlowEDG is arbitrarily accurate in space and up to third order accurate in time. 
