@@ -16,4 +16,16 @@ The list of current valid options are detailed below for each of the parameter l
 * OptimizedNodeSpacing (default = true) -- Specifies whether or not the specified mesh uses optimized node spacing (see the MeshOpt wiki for more details).
 
 ### EquationParameters
-* 
+* gamma (default = 1.4) -- ratio of specific heats
+* Pr (default = 0.72) -- Prandtl number
+* Re (default = 1000) -- Reynold's number
+* M_inf (default = 0.3) -- Freestream Mach number
+* U_inf (default = {1,0,0}) -- Unit freestream velocity vector (magnitude must be 1).
+
+### NonlinearSolverParameters
+* Type (default = Quasi-Newton, Newton) -- Which non-linear solver to use. Quasi-Newton does not update the Jacobian every time step, while Newton does.
+* MaxIt (default = 100) -- Maximum number of iterations. 
+* RelTol (default = 1.0e-8) -- The tolerance for Newton's method, normalized by the initial residual norm.
+* MinStep (default = 1.0e-3) -- The minimum allowable search length. If Newton does not converge using this length, the solver will terminate.
+
+ 
