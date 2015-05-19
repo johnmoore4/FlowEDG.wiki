@@ -3,7 +3,7 @@
 * [[Configuration File]]
 * [[Tutorials]]
   * [[Inviscid RAE2822 Airfoil]]
-  * [[Viscous SD7003Airfoil]]
+  * [[Viscous SD7003 Airfoil]]
   * [[Viscous RAE2822 Airfoil]]
   * [[Transitional SD7003Airfoil]]
   * [[Viscous Sphere]]
