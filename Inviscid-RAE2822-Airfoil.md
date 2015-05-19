@@ -113,7 +113,7 @@ We now execute MeshOpt:
 
 which writes the file `rae2822HO.msh` to the disk. It's always a good idea to look at MeshOpt's output to ensure that the determinant of the Jacobian matrices is always positive (the quality measure may not detect invalid non-simplex elements).
 
-### Configuring and running FlowEDG
+### Configuring the Project
 We now need to generate a FlowEDG.config file. The configuration file for this case is shown below.
 
 ```
@@ -163,5 +163,15 @@ We then pass parameters to the `LinearSolverParameters` list. We specify that fo
 
 Lastly, we tell FlowEDG which parameters to write out to a ParaView post-processing file using the `PostProcessingParameters` list. Here, it is specified that density, pressure, and Mach number are to be evaluated and written to a file using three uniform refinements for each high order element.
 
+### Running FlowEDG
+Now that we have generated a high order mesh and configured the project, the next step is to run the case. FlowEDG is provided as a statically linked binary in the directory `/flow/edge/root/bin`. The binary may be run in either serial or parallel. For a serial run, simply run FlowEDG in the project directory:
+
+`/flow/edge/root/bin/FlowEDG`
+
+For a parallel run, simply execute FlowEDG with mpirun:
+
+`mpirun -np 4 `/flow/edg/root/bin/FlowEDG`
+
+Note that since the binary was statically linked with the MPI libraries, the version of MPI used to run FlowEDG is very important. It is only recommended that FlowEDG be run with OpenMPI 1.8.3, otherwise you may get unresolved symbol errors. We have also included a statically linked mpirun that should be compatible, also in the `bin` directory. However, using a version optimized for your machine will most likely provide better performance.
 
 
