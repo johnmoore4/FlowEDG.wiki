@@ -29,7 +29,7 @@ The list of currently supported variables along with their permissible values (i
 * `RelTol` (default = 1.0e-8) -- The tolerance for Newton's method, normalized by the initial residual norm.
 * `MinStep` (default = 1.0e-3) -- The minimum allowable search length. If Newton does not converge using this length, the solver will terminate.
 
- ### LinearSolverParameters
+### LinearSolverParameters
 * `Method` (default = GMRES) -- The linear solver algorithm to use. The only currently supported algorithm is GMRES.
 * `RelTol` (default = 1.0e-4) -- The relative tolerance to which the linear system is solved.
 * `Orthog` (default = ICGS, DGKS) -- The type of orthogonalization strategy for GMRES to use. 
@@ -46,5 +46,11 @@ The list of currently supported variables along with their permissible values (i
 * `RestartTimestep` (default = 0) -- The timestep for which to restart the solution.
 
 ### PostProcessingParameters
+* `ValuesToSave` (default = ,rho,M,c,s,p,|Vort|,|V|,V,Vort) -- Specifies which quantities to compute and write to a post-processing file. Currently, the only supported post-processing format is VTK's `.pvtu` standard.
+* `OutputDirectory` (default = ) -- The directory where the post-processing files will be written to. All state files will be be named using pseudo c-code:  `dgsolution_timestep%06d_proc_%06d.vtu`. In other words, post-processing files will indicate their timestep and processor ID, padded with six zeros and will be written in VTK's `.vtu` format.
+* `NRefinements` (default = 2) -- The number of subdevisions to perform on each elements. FlowEDG visualizes high-order elements by uniformly refining them `NRefinement` times. Be careful about setting `NRefinement` to large. If `NRefinement=4` and your mesh is composed of tets, 8^4=4096 tets will be created for each tet in your high order mesh!.
 * `PostProcessOnly` (default = false) -- Specifies that the solver is to be run in post-processing mode. In this mode, the solver does not solve the governing equation, it just evaluates the post-processing values of interest and saves them to the disk.
 * `StartTimestep` (default = 0) -- Only used when `PostProcessOnly = true`. Specifies the timestep for which to start the post-processing.
+* `NTimesteps` (default= 1) -- Only used when `PostyProcessOnly = true`. Specifies how many timesteps to post-process, starting with `StartTimestep`.
+
+
