@@ -7,6 +7,8 @@ Runtime parameters are passed to FlowEDG through a configuration file named Flow
 6. UnsteadyParameters
 5. PostProcessingParameters
 
+Parameter lists begin with the parameter list name and enclose the list options in brackets. Comments are designated by a '#' and can be placed anywhere in the configuration file. The parameter name and value is always separated by an equal sign, and the assignment is terminated with a semicolon. White space should not matter. 
+
 The list of currently supported variables along with their permissible values (in parentheses) and default value are listed below for each parameter list. A sample configuration file containing currently supported parameters and their default values is located in the Demo directory.
 
 ### Project
