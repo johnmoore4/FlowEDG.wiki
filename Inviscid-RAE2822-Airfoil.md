@@ -160,7 +160,9 @@ PostProcessingParameters{
 ```
 This configuration file features five parameter lists (`UnsteadyParameters` is omitted since this is a steady run), briefly detailed below.
 
- First, we define the `Project` parameter list, where the project name, mesh file, equation, discretization, and node interpolation type are specified. Here we choose to use the HDG discretization method (as opposed to EDG) and to use optimized node spacing, since the mesh was generated with optimized nodal interpolation points. As a general rule, it is generally more efficient to use EDG when p < 4 and HDG when p >= 4.
+ First, we define the `Project` parameter list, where the project name, mesh file, equation, discretization, and node interpolation type are specified. Here we choose to use the HDG discretization method (as opposed to EDG) and to use optimized node spacing, since the mesh was generated with optimized nodal interpolation points. 
+
+**As a general rule, it is generally more efficient to use EDG when p < 4 and HDG when p >= 4.**
 
 This is followed by the `EquationParameters` list, where the physical constants and boundary conditions for the problem are specified. 
 
