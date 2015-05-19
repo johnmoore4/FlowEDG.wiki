@@ -183,7 +183,8 @@ Assuming we ran with four mpi processes, five ParaView (VTK) files will be gener
 
 `paraview dgsolution_timestep000000.pvtu`
 
-Below is an image of the solution field visualized by Mach number.
+Below is an image of the solution field visualized by pressure.
 
+![](https://s3.amazonaws.com/flowedgedata/rae2822_pressure.png)
 
 Feel free to change parameters in the configuration file as you like to see how they effect the solution and efficiency of the solver.
