@@ -1,0 +1,1 @@
+We encourage you to submit bug reports and questions using GitHub's issue tracker. If you don't want to publicly list your question, you may contact us at [flowedgcfd@gmail.com](flowedgcfd@gmail.com).
