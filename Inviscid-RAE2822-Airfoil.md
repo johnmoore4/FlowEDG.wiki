@@ -108,10 +108,48 @@ The `CaseParameters` section specifies which files to read and write. MeshOpt re
 The `HighOrderParameters` section specifies order of the elements to generate along with the minimum acceptable element quality measure. Note that we set `OptimizedNodeSpacing=true` since we would like to generate elements with optimized nodal interpolation points.
 
 We now execute MeshOpt:
+
 `MeshOpt`
 
 which writes the file `rae2822HO.msh` to the disk. It's always a good idea to look at MeshOpt's output to ensure that the determinant of the Jacobian matrices is always positive (the quality measure may not detect invalid non-simplex elements).
 
 ### Configuring and running FlowEDG
+We now need to generate a FlowEDG.config file. The configuration file for this case is shown below.
 
+```
+
+Project{
+	Name = rae2822;
+	MeshFile = rae2822HO.msh;
+	Equation = Euler;
+	Discretization = HDG;
+	OptimizedNodeSpacing = true;
+}
+
+EquationParameters{
+	gamma = 1.4;
+	Pr = 0.72;
+	M_inf = 0.7;	
+	U_inf = {1,0,0};
+}
+
+NonlinearSolverParameters{
+	MaxIt = 50;
+	RelTol = 1.0e-10;
+	Type = Quasi-Newton;
+}
+
+LinearSolverParameters{
+	Method = GMRES;
+	Restart = 200;
+	MaxIt = 400;
+	RelTol = 1.0e-3;
+}
+
+PostProcessingParameters{
+	ValuesToSave = rho p M;
+	NRefinements = 3;
+}
+
+```
 
