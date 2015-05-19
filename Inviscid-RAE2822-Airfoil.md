@@ -1,1 +1,4 @@
-test
+In this tutorial we will cover computing the inviscid flow about a RAE2822 airfoil using primarily quadrilateral elements of order p=4. The freestream Mach number will be set to 0.7, as to not encounter any supersonic flow. Note that FlowEDG is not currently designed to capture shocks; however we plan on implementing this capability in the future.
+
+### Mesh Generation
+For this case, we will use GMSH to generate a linear mesh composed primarily of quadrilaterals. We will then use MeshOpt to generate a high order mesh with optimized node locations (see [What MeshOpt can and can't do](https://github.com/johnmoore4/MeshOpt/wiki/What-MeshOpt-can-and-can%27t-do) ). 
