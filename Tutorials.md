@@ -4,6 +4,8 @@ Instead of providing a comprehensive user guide, we present several example case
 * Run the solver.
 * Post-process the solution.
 
+The tutorials are presented in increasing order of complexity, therefore it is recommended to go through them in order.
+
 ### Test cases
 * [[Inviscid RAE2822 Airfoil]]
 
