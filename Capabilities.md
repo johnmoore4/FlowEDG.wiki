@@ -1,4 +1,4 @@
-FlowEDG currently supports the following capabilities. New capabilities are being actively developed.
+FlowEDG currently supports the following capabilities. New capabilities are being actively developed. If you would like to see a capability added, please contact us at [flowedgcfd@gmail.com](flowedgcfd@gmail.com) and we will do our best to implement it if it aligns with our goals.
 
 #### Current capabilities
 
