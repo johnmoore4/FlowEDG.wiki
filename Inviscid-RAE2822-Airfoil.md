@@ -117,7 +117,7 @@ If you would like to avoid using MeshOpt to generate your high order mesh, you c
 
 `gmsh -2 SD7003Airfoil.geo -order 4 -optimize_ho -ho_min 0.9 -o SD7003AirfoilHO.msh`
 
-Since GMSH only supports creating high order meshes with equispaced nodes, you will have to set remove `OptimizedNodeSpacing = true` from the FlowEdge.config file if you choose this rout.
+Since GMSH only supports creating high order meshes with equispaced nodes, you will need to set remove `OptimizedNodeSpacing = true` from the FlowEdge.config file if you choose this rout.
 
 ### Configuring the Project
 We now need to generate a FlowEDG.config file. The configuration file for this case is shown below.
