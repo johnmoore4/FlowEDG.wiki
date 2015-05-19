@@ -83,3 +83,35 @@ Background Field = 10;
 ```
 
 First, we set the far-field characteristic mesh size to 5, and the surface mesh size to 0.04. We thin import the step file `rae2822Square.stp`. Next, we tell GMSH which meshing algorithm we would like it to use. In this case, we set `Mesh.Algorithm=8` and `Mesh.RecombineAll=1`. This tells GMSH to use the Blossom meshing algorithm and to recombine the mesh into as many quadrilateral elements as possible (i.e. with as few triangular elements as possible). We then create several size fields to more precisely control the element size distribution. If the user is not familiar with generating GMSH meshes, it is recommended that they go through GMSH's [tutorials](http://geuz.org/gmsh/doc/texinfo/gmsh.html#Tutorial) and [documentation](http://geuz.org/gmsh/doc/texinfo/gmsh.html).
+
+We can now use GMSH to generate our linear mesh:
+
+`gmsh -2 rae2822.geo`
+
+Now, since we would like to use optimized nodal placement for high order elements, we need to use MeshOpt. The first step in this process is to create a MeshOpt.config file, the contents of which are listed below.
+
+```
+CaseParameters{
+	GMSHFileName = rae2822.msh;
+	STEPFileName = rae2822Square.stp;
+	OutputFileName = rae2822BL.msh;
+}
+
+HighOrderParameters{
+	Order = 4;
+	TargetMinQuality = 0.9;
+	OptimizedNodeSpacing = true;
+}
+```
+The `CaseParameters` section specifies which files to read and write. MeshOpt requires a valid GMSH file and reference geometry in STEP format, as provided. We can also (optionally) specify the desired file name for the high order mesh to be generated. 
+
+The `HighOrderParameters` section specifies order of the elements to generate along with the minimum acceptable element quality measure. Note that we set `OptimizedNodeSpacing=true` since we would like to generate elements with optimized nodal interpolation points.
+
+We now execute MeshOpt:
+`MeshOpt`
+
+which writes the file `rae2822HO.msh` to the disk. It's always a good idea to look at MeshOpt's output to ensure that the determinant of the Jacobian matrices is always positive (the quality measure may not detect invalid non-simplex elements).
+
+### Configuring and running FlowEDG
+
+
