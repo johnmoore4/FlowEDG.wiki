@@ -140,7 +140,6 @@ NonlinearSolverParameters{
 }
 
 LinearSolverParameters{
-	Method = GMRES;
 	Restart = 200;
 	MaxIt = 400;
 	RelTol = 1.0e-3;
@@ -152,4 +151,7 @@ PostProcessingParameters{
 }
 
 ```
+This configuration file features five parameter lists (`UnsteadyParameters` is omitted since this is a steady run). First, we define the `Project` parameter list, where the project name, mesh file, equation, discretization, and node interpolation type are specified. This is followed by the `EquationParameters` list, where the physical constants and boundary conditions for the problem are specified. Next we specify several parameters for the nonlinear solver in the `NonlinearSolverParameters` list. Specifically, we tell the solver to use a Quasi-Newton solver to drive the relative residual to 1.0e-10 and to use no more than 50 iterations. We then pass parameters to the `LinearSolverParameters` list. We specify that for each linear system solve, the relative residual should be driven below 1.0e-3 using no more than 400 total iterations, with restarts every 200 iterations. Lastly, we tell FlowEDG which parameters to write out to a ParaView post-processing file using the `PostProcessingParameters` list. Here, it is specified that density, pressure, and Mach number are to be evaluated and written to a file using three uniform refinements for each high order element.
+
+
 
