@@ -126,3 +126,59 @@ HighOrderParameters{
 ```
 
 The primary difference between this configuration file and that of the first tutorial is the addition of the BLParameters list and the fact that `Order` has been increased to 5. In the BLParameters list, we tell MeshOpt that we would like it to generate a boundary layer by setting `GenerateBL=true`. By default, MeshOpt will generate a boundary layer on all edges/surfaces with a boundary condition ID of 7, although this behavior can be modified. We then specify the desired thickness, number of layers, and growth ratio within the boundary layer.
+
+To generate the high order mesh, execute MeshOpt within the project root directory. This will create a high-order mesh file named `SD7003AirfoilBL.msh`.
+
+### Configuring and running the Solver
+Now that we have created a mesh with elements of order p=5, we can now configure the project. The FlowEDG.config file is copied below.
+
+```
+Project{
+	Name = SD7003;
+	Equation = Navier-Stokes;
+	MeshFile = SD7003AirfoilBL.msh;
+	Discretization = HDG;
+	OptimizedNodeSpacing = true;
+}
+
+EquationParameters{
+	gamma = 1.4;
+	Pr = 0.72;
+	Re = 6e3;
+	M_inf = 0.1;
+	U_inf = {0.999390827019096,0.034899496702501,0};  # alpha = 2 degrees
+}
+
+NonlinearSolverParameters{
+	MaxIt = 100;
+	RelTol = 1.0e-10;
+	Type = Quasi-Newton;
+}
+
+LinearSolverParameters{
+	RelTol = 1.0e-3;
+	MaxIt = 400;
+	Restart = 100;
+}
+
+PostProcessing{
+	ValuesToSave = rho p M s |Vort|;
+	NRefinements = 3;
+}
+```
+
+The configuration file for this case is very similar to that of the first tutorial. The primary differences are:
+* The Equation has been changed from Euler to Navier-Stokes
+* Need to specify the Reynolds number (6000) and Prandtl number (0.72). 
+* Change the freestream velocity to correspond to an angle of attack of 2 degrees
+* Write out more values during post-processing, including entropy (s) and vorticity magnitude.
+
+Now that the configuration file has been generated, we are free to run the solver. Assuming that we want to run on four processes:
+
+`mpirun -np 4 FlowEDG`
+
+This case should take several minutes to run using four MPI processes. The post-processing files will be automatically written once the solution has converged.
+
+## Post-Processing
+The solution can now be post-processed in ParaView. Below is a plot of Mach number.
+![](https://s3.amazonaws.com/flowedgedata/Steady_SD7003_Mach.png)
