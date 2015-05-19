@@ -1,4 +1,85 @@
-In this tutorial we will cover computing the inviscid flow about a RAE2822 airfoil using primarily quadrilateral elements of order p=4. The freestream Mach number will be set to 0.7, as to not encounter any supersonic flow. Note that FlowEDG is not currently designed to capture shocks; however we plan on implementing this capability in the future.
+In this tutorial we will cover computing the inviscid flow about a RAE2822 airfoil using primarily quadrilateral elements of order p=4. The freestream Mach number will be set to 0.7, as to not encounter any supersonic flow. Note that FlowEDG is not currently designed to capture shocks; however we plan on implementing this capability in the future. The root directory for this tutorial is Tutorials/Steady_RAE2822Airfoil_Euler.
 
 ### Mesh Generation
 For this case, we will use GMSH to generate a linear mesh composed primarily of quadrilaterals. We will then use MeshOpt to generate a high order mesh with optimized node locations (see [What MeshOpt can and can't do](https://github.com/johnmoore4/MeshOpt/wiki/What-MeshOpt-can-and-can%27t-do) ). 
+
+Mesh generation will not be covered in detail in these tutorials. For a more comprehensive explanation, please see [MeshOpt tutorials](https://github.com/johnmoore4/MeshOpt/wiki/Tutorials.
+
+The geometry definition for this case is contained in the STEP file `rae2822Square.stp`. We need to generate a GMSH configuration file, which we will name `rae2822.geo`. The contents of the file we will generate are duplicated below.
+
+```
+fflc = 5.0;
+surf_len = 0.04;
+lete_factor = 0.25;
+
+Geometry.Tolerance = 1.0e-12;
+Mesh.CharacteristicLengthMax = fflc;
+Mesh.CharacteristicLengthExtendFromBoundary = 1;
+Mesh.SaveParametric = 1;
+Merge "rae2822Square.stp";
+
+Mesh.Algorithm = 8;
+Mesh.RecombineAll = 1;
+
+Physical Line(6) = {1:4};
+Physical Line(5) = {5,6};
+Physical Surface(0) = {1};
+
+
+Field[1] = Attractor;
+Field[1].NodesList = {5,6};
+
+
+Field[2] = Threshold;
+Field[2].IField = 1;
+Field[2].LcMin = 0.002;
+Field[2].LcMax = surf_len;
+Field[2].DistMin = 0.0;
+Field[2].DistMax = 0.1;
+Field[2].StopAtDistMax = 1;
+
+
+Field[5] = Box;
+Field[5].VOut = fflc;
+Field[5].VIn = surf_len;
+Field[5].XMax = 1.5;
+Field[5].XMin = -0.5;
+Field[5].YMax = 0.4;
+Field[5].YMin = -0.2;
+Field[5].ZMax = 1;
+Field[5].ZMin = -1;
+
+Field[6] = Box;
+Field[6].VOut = fflc;
+Field[6].VIn = 0.15;
+Field[6].XMax = 30.0;
+Field[6].XMin = -1.5;
+Field[6].YMax = 2.5;
+Field[6].YMin = -0.25;
+Field[6].ZMax = 1;
+Field[6].ZMin = -1;
+
+Field[7] = Box;
+Field[7].VOut = fflc;
+Field[7].VIn = 0.4;
+Field[7].XMax = 30.0;
+Field[7].XMin = -1.5;
+Field[7].YMax = 4;
+Field[7].YMin = -2;
+Field[7].ZMax = 1;
+Field[7].ZMin = -1;
+
+
+
+Field[11] = MathEval;
+Field[11].F = "0.05 + 0.03*((x-0.5)*(x-0.5) + y*y)";
+
+
+Field[10] = Min;
+Field[10].FieldsList = {2,11};
+
+Background Field = 10;
+
+```
+
+First, we set the far-field characteristic mesh size to 5, and the surface mesh size to 0.04. We thin import the step file `rae2822Square.stp`. Next, we tell GMSH which meshing algorithm we would like it to use. In this case, we set `Mesh.Algorithm=8` and `Mesh.RecombineAll=1`. This tells GMSH to use the Blossom meshing algorithm and to recombine the mesh into as many quadrilateral elements as possible (i.e. with as few triangular elements as possible). We then create several size fields to more precisely control the element size distribution. If the user is not familiar with generating GMSH meshes, it is recommended that they go through GMSH's [tutorials](http://geuz.org/gmsh/doc/texinfo/gmsh.html#Tutorial) and [documentation](http://geuz.org/gmsh/doc/texinfo/gmsh.html).
