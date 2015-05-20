@@ -60,4 +60,30 @@ Background Field = 10;
 ```
 There are some critical differences between this configuration file and those of the 2D casees. First, we specify boundary conditions on surfaces instead of lines, using GMSH's `Physical Surface()` command. We apply a no-slip boundary condition on the sphere surface (surfaces 1:4) and a far-field condition on surfaces 5:9. A symmetry condition is imposed on surface 10. Lastly, we must include `Physical Volume(0) = {1}`, otherwise GMSH will not write out all the elements.
 
+Now that the we have a configuration file, it is time to create the GMSH mesh:
 
+`gmsh -3 -optimize -smooth 5 SphereSymmetry.geo`
+
+Note that we pass GMSH the `-optimize` command line argument. This tells GMSH to optimize the 3D mesh quality. It has no effect in 2D, thus it was left out of the previous tutorials.
+
+The next step is to create the high order mesh using MeshOpt. The configuration file MeshOpt.config is shown below.
+
+```
+CaseParameters{
+	GMSHFileName = SphereSymmetry.msh;
+	STEPFileName = Sphere25CSymmetry.stp;
+	OutputFileName = SphereSymmetryBL.msh;
+}
+
+BLParameters{
+	GenerateBL = true;
+	Thickness = 0.3;
+	NLayers = 3;
+}
+
+HighOrderParameters{
+	Order = 2;
+	TargetMinQuality = 0.9;
+	OptimizedNodeSpacing = true;
+}
+```
