@@ -181,15 +181,9 @@ The primary differences between this configuration file and those of the previou
 
 Under the `UnsteadyParameters` list, we signify that we would like to run the solver in unsteady mode by setting `SolveUnsteady = true`. We set the timestep to 0.01, and the number of timesteps to 1000. Finally, we select to use the DIRK33 scheme, which is a three stage, third-order-accurate diagonally-implicit Runge-Kutta method. Note that we have commented out the `Restart` and `RestartTimestep` options. These are here to demonstrate that you can restart a solution by setting them to the appropriate values if the solver terminates prematurely.
 
-All of the post-processing parameters have been commented out. If they were to be uncommented before the start of the run, post-processing solution files will be written at each timestep. This is slow and will consume an enormous amount of disk space. Therefore, we encourage users to post-process each timestep individually after the entire run has been computed by:
+All of the post-processing parameters have been commented out. If they were to be uncommented before the start of the run, post-processing solution files will be written at each timestep. This is slow and will consume an enormous amount of disk space. Therefore, we encourage users to post-process each timestep individually after the entire run has completed using the process outlined in the section below.
 
-1. Uncommenting the parameters in `UnsteadyParameters`.
-2. Setting `StartTimestep` to the timestep that you would like to post-process.
-3. Run FlowEdge as before with the same number of mpi processes.
-4. Do the post-processing in ParaView.
-5. Delete the '.pvtu' and '.vtu' files to free up disk space.
 
-We have written a Python script to automate this process. Feel free to contact us for a copy or for suggestions on how to write one.
 
 We are now ready to run the solver.
 
@@ -199,4 +193,19 @@ We are now ready to run the solver.
 
 You may stop and restart the solver at any point by setting `Restart=true` and `RestartTimestep` to the appropriate value.
 
+### Post-Processing
+Is is recommended to post-process each timestep individually, invoking FlowEDG each timestep to generate the post-processing data and then deleting it once you are done post-processing it. Our preferred method is detailed below:
+
+1. Uncommenting the parameters in `UnsteadyParameters`.
+2. Setting `StartTimestep` to the timestep that you would like to post-process.
+3. Run FlowEdge as before with the same number of mpi processes as the solution was computed with.
+4. Do the post-processing in ParaView.
+5. Delete the '.pvtu' and '.vtu' files to free up disk space.
+
+We have written a Python script that loops through the timesteps and automates this procedure. Feel free to contact us for a copy or for suggestions on how to write one.
+
+Below is a plot of density for timestep = 1000.
+![](https://s3.amazonaws.com/flowedgedata/DensityWaves.png)
+
+An animation of the entire run can be found [here](https://www.youtube.com/watch?v=G5S9Eq_cZdw).
 
