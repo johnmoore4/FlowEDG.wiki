@@ -4,7 +4,9 @@ Instead of providing a comprehensive user guide, we present several example case
 * Run the solver.
 * Post-process the solution.
 
-The tutorials are presented in increasing order of complexity, therefore it is recommended to go through them in order.
+The tutorials are presented in increasing order of complexity, therefore it is recommended to go through them in order. With the exception of the last tutorial which computes unsteady transitional flow over a wing, 8GB of memory should be sufficient. For the wing case, 64GB of memory will be required by the solver.
+
+
 
 ### Test cases
 * [[Inviscid RAE2822 Airfoil]]
