@@ -87,3 +87,54 @@ HighOrderParameters{
 	OptimizedNodeSpacing = true;
 }
 ```
+We generate the high order mesh, `SphereSymmetryBL.msh`, as before.
+
+#Configuring and running the solver
+The configuration file for this case is:
+
+```
+Project{
+	Name = Steady_Sphere;
+	MeshFile = SphereSymmetryBL.msh;
+	Equation = Navier-Stokes;
+	Discretization = EDG;
+	OptimizedNodeSpacing = true;
+}
+
+EquationParameters{
+	gamma = 1.4;
+	Pr = 0.72;
+	Re = 40;
+	M_inf = 0.2;	
+	U_inf = {1,0,0};
+}
+
+NonlinearSolverParameters{
+	RelTol = 1.0e-10;
+	MaxIt = 100;
+	Type = Quasi-Newton;
+}
+
+LinearSolverParameters{
+	RelTol = 1.0e-4;
+	Restart = 300;
+	MaxIt = 300;
+}
+
+PostProcessingParameters{
+	ValuesToSave = rho p M s |Vort|;
+	NRefinements = 2;
+}
+```
+
+Here, we select to use EDG instead of HDG, since it is more efficient for p < 4, especially in 3D. Note that for p=2, the optimized nodal interpolation points are identical to equispaced nodes. The set the Reynolds number to 40 and the Mach number to 0.2, with a unit velocity in the x direction. The other parameters are similar to what we have encountered in the previous tutorials.
+
+Now we can run the case:
+
+`mpirun -np 4 FlowEDG`
+
+This example should require approximately 10 minutes of runtime using four MPI processes.
+
+### Post-Processing
+As before, the results are post-processed with ParaView. Below we show an isosurface of entropy  colored by Mach number.
+
