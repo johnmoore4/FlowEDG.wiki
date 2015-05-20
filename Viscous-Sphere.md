@@ -137,5 +137,5 @@ This example should require approximately 10 minutes of runtime using four MPI p
 
 
 ### Post-Processing
-As before, the results are post-processed with ParaView. Below we show an isosurface of entropy  colored by Mach number.
-
+As before, the results are post-processed with ParaView. Below we show an isosurface of Mach number colored by pressure.
+![](https://s3.amazonaws.com/flowedgedata/IsoMach_by_Pressure_Transparent.png)
