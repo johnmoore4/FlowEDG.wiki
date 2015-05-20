@@ -139,3 +139,6 @@ This example should require approximately 10 minutes of runtime using four MPI p
 ### Post-Processing
 As before, the results are post-processed with ParaView. Below we show an isosurface of Mach number colored by pressure.
 ![](https://s3.amazonaws.com/flowedgedata/IsoMach_by_Pressure_Transparent.png)
+
+It is easy to see that this case is under-resolved. We are slowly working to improve the ability of FlowEDG to converge steady-state 3D cases, but our current priority is unsteady LES.
+
