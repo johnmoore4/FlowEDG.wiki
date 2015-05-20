@@ -43,7 +43,7 @@ The list of currently supported variables along with their permissible values (i
 * `SolveUnsteady` (default = false) -- Tells the solver to solve the unsteady equations, as opposed to steady-state.
 * `dt` (default = 0.01) -- The timestep to be used for temporal integration
 * `Nt` (default = 1000) -- The number of timesteps to be taken.
-* `Integration` (default = DIRK33) -- The time integration algorithm to implement.
+* `Integration` (default = DIRK33, DIRK22, DIRK11) -- The time integration algorithm to implement.
 * `Restart` (default = false) -- Specifies whether or not to restart the solution from a restart file.
 * `RestartTimestep` (default = 0) -- The timestep for which to restart the solution.
 
