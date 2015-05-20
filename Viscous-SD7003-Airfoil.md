@@ -129,7 +129,7 @@ The primary difference between this configuration file and that of the first tut
 
 To generate the high order mesh, execute MeshOpt within the project root directory. This will create a high-order mesh file named `SD7003AirfoilBL.msh`.
 
-### Configuring and running the Solver
+### Configuring and running the solver
 Now that we have created a mesh with elements of order p=5, we can now configure the project. The FlowEDG.config file is copied below.
 
 ```
