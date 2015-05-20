@@ -133,7 +133,7 @@ Now we can run the case:
 
 `mpirun -np 4 FlowEDG`
 
-This example should require approximately 10 minutes of runtime using four MPI processes. It should be noted that this case does not converge if we increase the order to p=3. A more robust nonlinear solver is needed in these cases, featuring pseudo-timestepping and CFL ramping. 
+This example should require approximately 10 minutes of runtime using four MPI processes. It should be noted that this case does not converge if we increase the order to p=3. A more robust nonlinear solver is needed in such cases, featuring pseudo-timestepping and CFL ramping. 
 
 
 ### Post-Processing
