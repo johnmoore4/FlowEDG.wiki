@@ -170,7 +170,7 @@ UnsteadyParameters{
 #	RestartTimestep = 0;
 }
 
-PostProcessing{
+PostProcessingParameters{
 #	PostProcessOnly = true;
 #	ValuesToSave = rho M s |Vort|;
 #	StartTimestep = 1000;
