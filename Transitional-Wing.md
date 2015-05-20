@@ -208,9 +208,9 @@ The FlowEDG configuration file for this case is:
 
 ```
 Project{
-	Name = Transitional_SD7003_Wing;
+	Name = Transitional_SD7003;
 	Equation = Navier-Stokes;
-	MeshFile = SD7003RectangularBL.msh;
+	MeshFile = SD7003AirfoilBL.msh;
 	Discretization = EDG;
 	OptimizedNodeSpacing = true;
 }
@@ -220,7 +220,7 @@ EquationParameters{
 	Pr = 0.72;
 	Re = 2.0e4;
 	M_inf = 0.2;
-	U_inf = {0.997564050259824,0.0,0.069756473744125}; # alpha = 4 degrees
+	U_inf = {0.997564050259824,0,0.069756473744125}; # alpha = 4 degrees
 }
 
 NonlinearSolverParameters{
@@ -231,11 +231,12 @@ NonlinearSolverParameters{
 
 LinearSolverParameters{
 	RelTol = 1.0e-4;
-	Restart = 200;
-	MaxIt = 200;
+	Restart = 50;
+	MaxIt = 50;
 }
 
 UnsteadyParameters{
+	SolveUnsteady = true;
 	dt = 0.01;
 	Nt = 1000;
 	Integration = DIRK33;
@@ -243,9 +244,9 @@ UnsteadyParameters{
 #	RestartTimestep = 0;
 }
 
-PostProcessing{
+PostProcessingParameters{
 #	PostProcessOnly = true;
-#	ValuesToSave = rho p M s |Vort|;
+#	ValuesToSave = rho M s |Vort|;
 #	StartTimestep = 1000;
 #	NRefinements = 2;
 }
