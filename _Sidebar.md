@@ -5,7 +5,7 @@
   * [[Inviscid RAE2822 Airfoil]]
   * [[Viscous SD7003 Airfoil]]
   * [[Viscous RAE2822 Airfoil]]
-  * [[Transitional SD7003Airfoil]]
+  * [[Transitional SD7003 Airfoil]]
   * [[Viscous Sphere]]
   * [[Transitional Wing]]
 * [[Support]]
