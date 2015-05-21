@@ -1,4 +1,4 @@
-In this tutorial, we will compute the unsteady, transitional flow about a wing with AR=2 and a SD7003 airfoil section. The flow will be computed using a Mach number of 0.2 and a Reynolds number of 20,000. The root directory for this case is `Tutorials/Unsteady_Wing_Navier-Stokes`. Please be aware that this case will require approximately 60GB of memory and take approximately 12 hours to compute using 16 processors.
+In this tutorial, we will compute the unsteady, transitional flow about a wing with AR=2 and a SD7003 airfoil section. The flow will be computed at a Mach number of 0.2 and a Reynolds number of 20,000. The root directory for this case is `Tutorials/Unsteady_Wing_Navier-Stokes`. Please be aware that this case will require approximately 60GB of memory and take approximately 12 hours to compute using 16 processors.
 
 
 ### Mesh Generation
