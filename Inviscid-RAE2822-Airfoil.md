@@ -180,7 +180,7 @@ Now that we have generated a high order mesh and configured the project, the nex
 
 For a parallel run, simply execute FlowEDG with mpirun:
 
-`mpirun -np 4 `/flow/edg/root/bin/FlowEDG`
+`mpirun -np 4 /flow/edg/root/bin/FlowEDG`
 
 Note that since the binary was statically linked with the MPI libraries, the version of MPI used to run FlowEDG is very important. It is only recommended that FlowEDG be run with OpenMPI 1.8.3, otherwise you may get unresolved symbol errors. We have also included a statically linked mpirun that should be compatible, also in the `bin` directory. However, using a MPI library optimized for your machine will most likely provide better performance than the one we provide.
 
