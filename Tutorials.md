@@ -13,5 +13,5 @@ The tutorials are presented in increasing order of complexity, therefore it is r
 * [[Viscous SD7003 Airfoil]]
 * [[Transitional SD7003 Airfoil]]
 * [[Viscous Sphere]]
-* [[Transitional Sphere]]
+* [[Transitional Wing]]
 
