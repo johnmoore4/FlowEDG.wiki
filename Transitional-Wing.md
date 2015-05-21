@@ -251,13 +251,13 @@ PostProcessingParameters{
 #	NRefinements = 2;
 }
 ```
-As in the sphere case, we choose to discretize with EDG, since it is more efficient than HDG for p=2. The timestep is chosen to be 0.01, and we will compute the solution for 1000 timesteps using a third-order-accurate time integration scheme. Assuming that we want to run using 16 MPI processes:
+As in the sphere case, we choose to discretize with EDG, since it is more efficient than HDG for p=2. The time step is chosen to be 0.01, and we will compute the solution for 1000 time steps using a third-order-accurate time integration scheme. Assuming that we want to run using 16 MPI processes:
 
 `mpirun -np 16 FlowEDG`
 
-This case will take a large ammount of resource to compute, and this will only increase with increasing order. This case can be run with p=3 using EDG, but will require approximately four times as much memory and time to compute. p=4 will require 12 times as many resources.
+This case will take a large amount of resource to compute, and this will only increase with increasing order. This case can be run with p=3 using EDG, but will require approximately four times as much memory and time to compute. p=4 will require 12 times as many resources.
 
 ### Post-Processing
-We will take a look at timestep 1000 by following the post-processing procedure detailed in previous tutorials. Please be aware that if we refine each element two times, as in the above configuration file, ParaView will consume approximately 30GB of memory. Below we visualize the transitional flow using an iso-surface of entropy colored by Mach number.
+We will take a look at time step 1000 by following the post-processing procedure detailed in previous tutorials. Please be aware that if we refine each element two times, as in the above configuration file, ParaView will require approximately 30GB of memory. Below we visualize the transitional flow using an isosurface of entropy colored by Mach number.
 
 ![](https://s3.amazonaws.com/flowedgedata/Entropy_M_transparent.png)
