@@ -3,7 +3,7 @@ In this tutorial we will cover computing the inviscid flow about a RAE2822 airfo
 ### Mesh Generation
 For this case, we will use GMSH to generate a linear mesh composed primarily of quadrilaterals. We will then use MeshOpt to generate a high order mesh with optimized node locations (see [What MeshOpt can and can't do](https://github.com/johnmoore4/MeshOpt/wiki/What-MeshOpt-can-and-can%27t-do) ). 
 
-Mesh generation will not be covered in detail in these tutorials. For a more comprehensive explanation, please see [MeshOpt tutorials](https://github.com/johnmoore4/MeshOpt/wiki/Tutorials).
+Mesh generation will not be covered in detail in these tutorials. For a more comprehensive explanation, please see the [MeshOpt tutorials](https://github.com/johnmoore4/MeshOpt/wiki/Tutorials).
 
 The geometry definition for this case is contained in the STEP file `rae2822Square.stp`. We need to generate a GMSH configuration file, which we will name `rae2822.geo`. The contents of the file we will generate are duplicated below.
 
