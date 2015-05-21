@@ -113,7 +113,7 @@ We now execute MeshOpt:
 
 `MeshOpt`
 
-which writes the file `rae2822HO.msh` to the disk. It's always a good idea to look at MeshOpt's output to ensure that the determinant of the Jacobian matrices is always positive (the quality measure may not detect invalid non-simplex elements).
+which writes the file `rae2822HO.msh` to the disk. It's always a good idea to look at MeshOpt's output to ensure that the determinant of the Jacobian is always positive (the quality measure may not detect invalid non-simplex elements).
 
 
 If you would like to avoid using MeshOpt to generate your high order mesh, you can have GMSH generate one for you:
