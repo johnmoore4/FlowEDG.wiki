@@ -125,7 +125,7 @@ HighOrderParameters{
 }
 ```
 
-The primary difference between this configuration file and that of the first tutorial is the addition of the BLParameters list and the fact that `Order` has been increased to 5. In the BLParameters list, we tell MeshOpt that we would like it to generate a boundary layer by setting `GenerateBL=true`. By default, MeshOpt will generate a boundary layer on all edges/surfaces with a boundary condition ID of 7, although this behavior can be modified. We then specify the desired thickness, number of layers, and growth ratio within the boundary layer.
+The primary difference between this configuration file and that of the first tutorial is the addition of the `BLParameters` list and the fact that `Order` has been increased to 5. In the BLParameters list, we tell MeshOpt that we would like it to generate a boundary layer by setting `GenerateBL=true`. By default, MeshOpt will generate a boundary layer on all edges/surfaces with a boundary condition ID of 7, although this behavior can be modified. We then specify the desired thickness, number of layers, and growth ratio within the boundary layer.
 
 To generate the high order mesh, execute MeshOpt within the project root directory. This will create a high-order mesh file named `SD7003AirfoilBL.msh`.
 
