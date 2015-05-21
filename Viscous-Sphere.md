@@ -58,7 +58,7 @@ Field[10].FieldsList = {1,2,3};
 
 Background Field = 10;
 ```
-There are some critical differences between this configuration file and those of the 2D casees. First, we specify boundary conditions on surfaces instead of lines, using GMSH's `Physical Surface()` command. We apply a no-slip boundary condition on the sphere surface (surfaces 1:4) and a far-field condition on surfaces 5:9. A symmetry condition is imposed on surface 10. Lastly, we must include `Physical Volume(0) = {1}`, otherwise GMSH will not write out all the elements.
+There are some critical differences between this configuration file and those of the 2D cases. First, we specify boundary conditions on surfaces instead of lines, using GMSH's `Physical Surface()` command. We apply a no-slip boundary condition on the sphere surface (surfaces 1:4) and a far-field condition on surfaces 5:9. A symmetry condition is imposed on surface 10. Lastly, we must include `Physical Volume(0) = {1}`, otherwise GMSH will not write out all the elements.
 
 Now that the we have a configuration file, it is time to create the GMSH mesh:
 
@@ -133,7 +133,7 @@ Now we can run the case:
 
 `mpirun -np 4 FlowEDG`
 
-This example should require approximately 10 minutes of runtime using four MPI processes. It should be noted that this case does not converge if we increase the order to p=3. A more robust nonlinear solver is needed in such cases, featuring pseudo-timestepping and CFL ramping. 
+This example should require approximately 10 minutes of runtime using four MPI processes. It should be noted that this case does not converge if we increase the order to p=3. A more robust nonlinear solver is needed in such cases, featuring pseudo-time stepping and CFL ramping. 
 
 
 ### Post-Processing
