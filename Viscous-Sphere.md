@@ -89,7 +89,7 @@ HighOrderParameters{
 ```
 We generate the high order mesh, `SphereSymmetryBL.msh`, as before.
 
-#Configuring and running the solver
+###Configuring and running the solver
 The configuration file for this case is:
 
 ```
