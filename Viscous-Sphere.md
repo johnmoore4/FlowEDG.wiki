@@ -1,7 +1,7 @@
 In this tutorial, we will run our first 3D case: steady low Reynolds number flow about a sphere using elements of order p=2. The root directory for this case is `Tutorials/Steady_Sphere_Navier-Stokes`. 
 
 ### Mesh Generation
-The mesh generation for this case mirrors that of the 2D cases: we create a linear GMSH mesh and then generate a high-order mesh using MeshOpt. The geometry definition for this case is contained in the file `Sphere25CSymmetry.stp`. The GMSH configuration file for this case, `SphereSymmetry.geo` is duplicated below:
+The mesh generation for this case mirrors that of the 2D cases: we create a linear GMSH mesh and then generate a high-order mesh using MeshOpt. The geometry definition for this case is contained in the file `Sphere25CSymmetry.stp`. The GMSH configuration file for this tutorial, `SphereSymmetry.geo`, is duplicated below:
 
 ```
 ff_len = 5;
