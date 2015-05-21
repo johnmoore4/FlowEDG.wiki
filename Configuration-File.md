@@ -17,7 +17,7 @@ The list of currently supported variables along with their permissible values (i
 * `MeshFile` (default = ) -- Name of the GMSH mesh file. 
 * `Discretization` (default = EDG, HDG) -- Specifies whether to use EDG or HDG discretization. Generally, it is best to use EDG for p < 4 and HDG for p>= 4.
 
-* `OptimizedNodeSpacing` (default = true) -- Specifies whether or not the specified mesh uses optimized node spacing (see the MeshOpt wiki for more details).
+* `OptimizedNodeSpacing` (default = true) -- Specifies whether or not the specified mesh uses optimized node spacing (see the [MewhOpt wiki](https://github.com/johnmoore4/MeshOpt/wiki)for more details).
 
 ### EquationParameters
 * `gamma` (default = 1.4) -- ratio of specific heats
@@ -38,7 +38,7 @@ The list of currently supported variables along with their permissible values (i
 * `Orthog` (default = ICGS, DGKS) -- The type of orthogonalization strategy for GMRES to use. 
 * `MaxIt` (default = 1000) -- The maximum number of total iterations allowed (including restarts).
 * `Restart` (default = 500) -- The GMRES orthogonalization will restart every `Restart` iterations.
-* `MaxRestarts` (default = 20) -- The maximum allowed number of restarts.
+* `MaxRestarts` (default = 20) -- The maximum number of restarts.
 
 ### UnsteadyParameters
 * `SolveUnsteady` (default = false) -- Tells the solver to solve the unsteady equations, as opposed to steady-state.
