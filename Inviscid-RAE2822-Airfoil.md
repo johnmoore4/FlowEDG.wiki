@@ -90,7 +90,7 @@ We can now use GMSH to generate our linear mesh:
 
 `gmsh -2 rae2822.geo`
 
-Now, since we would like to use optimized nodal placement for high order elements, we need to use MeshOpt. The first step in this process is to create a MeshOpt.config file, the contents of which are listed below.
+Since we would like to use optimized nodal placement for high order elements, we need to use MeshOpt. The first step in this process is to create a MeshOpt.config file, the contents of which are listed below.
 
 ```
 CaseParameters{
