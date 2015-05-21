@@ -189,7 +189,7 @@ FlowEDG shouldn't require much more than a minute to compute the solution using 
 ### Post-Processing
 Now that we have computed our solution, the raw high order solution data is contained in files named solution_timestep000000_proc00000{0..4}, if we used four MPI processes. Note that steady-state solutions are written out to the "zero'th" time step. The user should never directly interface with these files, as they are compressed and written in binary to save space. These files are generally used to re-start a solution, or to generate a post-processing file at a later time.
 
-Assuming we ran with four mpi processes, five ParaView (VTK) files will be generated, dgsolution_timestep000000_proc{0..3}.vtu and dgsolution_timestep000000.pvtu. The '.pvtu' file contains references to each of the '.vtu' files which were written by each MPI process, and is the one you will want to load into ParaView:
+Assuming we ran with four mpi processes, five ParaView (VTK) files will be generated, `dgsolution_timestep000000_proc{0..3}.vtu` and `dgsolution_timestep000000.pvtu`. The '.pvtu' file contains references to each of the '.vtu' files which were written by each MPI process, and is the one you will want to load into ParaView:
 
 `paraview dgsolution_timestep000000.pvtu`
 
