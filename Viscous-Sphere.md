@@ -127,7 +127,7 @@ PostProcessingParameters{
 }
 ```
 
-Here, we select to use EDG instead of HDG, since it is more efficient for p < 4, especially in 3D. Note that for p=2, the optimized nodal interpolation points are identical to equispaced nodes. The set the Reynolds number to 40 and the Mach number to 0.2, with a unit velocity in the x direction. The other parameters are similar to what we have encountered in the previous tutorials.
+Here, we select to use EDG instead of HDG, since it is more efficient for p < 4, especially in 3D. Note that for p=2, the optimized nodal interpolation points are identical to equispaced nodes. The Reynolds number is set to 40 and the Mach number to 0.2, with a unit velocity in the x direction. The other parameters are similar to what we have encountered in the previous tutorials.
 
 Now we can run the case:
 
