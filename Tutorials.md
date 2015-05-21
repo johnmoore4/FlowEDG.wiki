@@ -10,4 +10,8 @@ The tutorials are presented in increasing order of complexity, therefore it is r
 
 ### Test cases
 * [[Inviscid RAE2822 Airfoil]]
+* [[Viscous SD7003 Airfoil]]
+* [[Transitional SD7003 Airfoil]]
+* [[Viscous Sphere]]
+* [[Transitional Sphere]]
 
