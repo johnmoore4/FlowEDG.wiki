@@ -107,7 +107,7 @@ HighOrderParameters{
 ```
 The `CaseParameters` section specifies which files to read and write. MeshOpt requires a valid GMSH file and reference geometry in STEP format, as provided. We can also (optionally) specify the desired file name for the high order mesh to be generated. 
 
-The `HighOrderParameters` section specifies order of the elements to generate along with the minimum acceptable element quality measure. Note that we set `OptimizedNodeSpacing=true` since we would like to generate elements with optimized nodal interpolation points.
+The `HighOrderParameters` section specifies the order of the elements to generate along with the minimum acceptable element quality measure. Note that we set `OptimizedNodeSpacing=true` since we would like to generate elements with optimized nodal interpolation points.
 
 We now execute MeshOpt:
 
