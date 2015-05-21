@@ -171,7 +171,7 @@ The configuration file for this case is very similar to that of the first tutori
 * The Equation has been changed from Euler to Navier-Stokes
 * Specification of the Reynolds number (6000) and Prandtl number (0.72). 
 * Changed the freestream velocity to correspond to an angle of attack of 2 degrees
-* More values are written out during post-processing, including entropy (s) and vorticity magnitude.
+* More values are written out during post-processing, including entropy and vorticity magnitude
 
 Now that the configuration file has been generated, we are free to run the solver. Assuming that we want to run on four processes:
 
