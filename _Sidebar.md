@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Capabilities]]
 * [[Configuration File]]
+* [[Boundary conditions and Nondimensionilization]]
 * [[Tutorials]]
   * [[Inviscid RAE2822 Airfoil]]
   * [[Viscous SD7003 Airfoil]]
