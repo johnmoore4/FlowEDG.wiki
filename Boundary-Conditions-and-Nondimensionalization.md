@@ -11,6 +11,6 @@ Here we will briefly cover the types of boundary conditions currently supported 
 The boundary condition ID's must be set within GMSH's configuration files before generating the mesh. Examples of how to do this will be covered in the upcoming tutorials.
 
 ### Nondimensionalization
-FlowEDG's nondimentinalization mirrors that of FUN3D. Essentially, we will assume a reference density of unity and a reference velocity equal to unity. From these assumptions and the gas constants, we can compute the required quantities of interest, primarily the Reynolds number and Mach number. A more detailed explanation of nondimensionilization will be added leater.
+FlowEDG's nondimentinalization mirrors that of FUN3D. Essentially, we will assume a reference density of unity and a reference velocity equal to unity. From these assumptions and the gas constants, we can compute the required quantities of interest, primarily the Reynolds number and Mach number. A more detailed explanation of nondimensionilization will be added later.
 
 
