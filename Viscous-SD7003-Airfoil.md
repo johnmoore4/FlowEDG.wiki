@@ -173,11 +173,11 @@ The configuration file for this case is very similar to that of the first tutori
 * Changed the freestream velocity to correspond to an angle of attack of 2 degrees
 * Additional values are written out during post-processing, including entropy and vorticity magnitude
 
-Now that the configuration file has been generated, we are free to run the solver. Assuming that we want to run on four processors:
+Now that the configuration file has been generated, we are free to run the solver. Assuming that we want to run on four processes:
 
 `mpirun -np 4 FlowEDG`
 
-This case should take several minutes to run using four MPI processors. The post-processing files will be automatically written once the solution has converged.
+This case should take several minutes to run using four MPI processes. The post-processing files will be automatically written once the solution has converged.
 
 ## Post-Processing
 The solution can now be post-processed in ParaView. Below is a plot of Mach number.
