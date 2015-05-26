@@ -3,7 +3,7 @@ In this tutorial we will compute the viscous solution about a SD7003 airfoil at 
 ### Mesh Generation
 Much like the in the first tutorial, we will generate a low order quad-dominated mesh with GMSH and then generate a high order mesh with MeshOpt. Note that you may generate the high order mesh (including boundary layer) with GMSH if you don't want to use MeshOpt. 
 
-The geometry definition for this case is contained in the file `SD7003TE.stp`. The contents of the GMSH configuration file for this case, `SD7003Airfoil.geo` is copied below.
+The geometry definition for this case is contained in the file `SD7003TE.stp`. The contents of the GMSH configuration file for this case, `SD7003Airfoil.geo` are copied below.
 
 ```
 
